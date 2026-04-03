@@ -21,6 +21,15 @@ let products = [
 
 // глобальная корзина
 let cart = [];
+//загрузка корзины из localStorage при открытии страницы (добавлено)
+const savedCart = localStorage.getItem("cart");
+if (savedCart) {
+    cart = JSON.parse(savedCart);
+}
+//  функция сохранения корзины в localStorage (добавлено)
+function saveCartToLocalStorage() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
 
 window.onload = () => { //после загрузки страницы
     let buttons = document.querySelectorAll('.add-to-cart-btn'); //поиск кнопок
@@ -77,6 +86,8 @@ window.onload = () => { //после загрузки страницы
                 name: name,
                 price: price
             });
+            // сохраняем корзину после добавления товара (добавлено)
+            saveCartToLocalStorage();
 
             showCart();
         };
@@ -85,6 +96,8 @@ window.onload = () => { //после загрузки страницы
     // удаление одного товара из корзины
     window.removeFromCart = (index) => {
         cart.splice(index, 1);
+        //  сохраняем корзину после удаления товара (добавлено)
+        saveCartToLocalStorage();
         showCart();
     };
 
@@ -92,6 +105,8 @@ window.onload = () => { //после загрузки страницы
     if (clearBtn) {
         clearBtn.onclick = () => {
             cart = [];
+            // сохраняем корзину после очистки (добавлено)
+            saveCartToLocalStorage();
             showCart();
         };
     }
@@ -104,6 +119,8 @@ window.onload = () => { //после загрузки страницы
             } else {
                 alert('Покупка прошла успешно');
                 cart = [];
+                //  после оплаты сохраняем пустую корзину (добавлено)
+                saveCartToLocalStorage();
                 showCart();
             }
         };
