@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>catalog</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+</head>
+<body>
+    <h2>Меню</h2>
+    <ul class="menu">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="fear.html">Страх</a></li>
+        <li><a href="goodyear.html">Хороший год</a></li>
+        <li><a href="sherlock.html">Шерлок</a></li>
+    </ul>
+    <hr> 
+    <h1>Каталог</h1>
+    <div class="filter-section">
+        <label for="filter-category">Фильтр по жанру:</label>
+        <select id="filter-category">
+            <option value="all">Все</option>
+            <option value="триллер">Триллер</option>
+            <option value="комедия">Комедия</option>
+            <option value="детектив">Детектив</option>
+        </select>
+    </div>
+ <div class="product-card" data-category="триллер">
+        <img src="img/fear.jpg" alt="Страх" width="150" height="200">
+        <br>
+        <a href="fear.html">Страх (Fear)</a>
+        <p>Цена: 299 руб.</p>
+        <button class="add-to-cart-btn" data-name="Страх (Fear)" data-price="299">В корзину</button>
+    </div>
+
+    <div class="product-card" data-category="комедия">
+        <img src="img/goodyear.jpg" alt="Хороший год" width="150" height="200">
+        <br>
+        <a href="goodyear.html">Хороший год (A Good Year)</a>
+        <p>Цена: 349 руб.</p>
+        <button class="add-to-cart-btn" data-name="Хороший год" data-price="349">В корзину</button>
+    </div>
+
+    <div class="product-card" data-category="детектив">
+        <img src="img/sherlock.jpg" alt="Шерлок" width="150" height="200">
+        <br>
+        <a href="sherlock.html">Шерлок (Sherlock)</a>
+        <p>Цена: 499 руб.</p>
+        <button class="add-to-cart-btn" data-name="Шерлок" data-price="499">В корзину</button>
+    </div>
+    <div class="cart">
+        <h2>Корзина</h2>
+        <ul id="cart-items">
+            <li>Корзина пуста</li>
+        </ul>
+        <p class="cart-total">Итого: <span id="cart-total">0</span> руб.</p>
+        <button id="clear-cart-btn">Очистить корзину</button>
+        <button id="checkout-btn">Оплатить</button>
+    </div>
+
+    <br><br>
+    <footer>
+        &copy; Все права защищены
+    </footer>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>
